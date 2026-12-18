@@ -4,3 +4,7 @@ node_modules
 
 /generated/prisma
 .neon
+.agents
+.claude
+.cursor
+.devin

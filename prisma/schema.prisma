@@ -1,0 +1,30 @@
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  password  String
+  createdAt DateTime   @default(now())
+  memories  Memory[]
+  reminders Reminder[]
+}
+
+model Memory {
+  id        String   @id @default(uuid())
+  userId    String
+  content   String
+  embedding Unsupported("vector(768)")?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Reminder {
+  id       String   @id @default(uuid())
+  userId   String
+  text     String
+  remindAt DateTime
+  done     Boolean  @default(false)
+  user     User     @relation(fields: [userId], references: [id])
+}
